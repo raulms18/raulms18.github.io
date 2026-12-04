@@ -63,6 +63,11 @@ h2{font-size:28px;margin:0 0 8px;letter-spacing:-.2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px;padding-top:4px}
 .chip{background:var(--chip);color:var(--text);font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
 .card .links{display:flex;gap:16px;font-size:15px;font-weight:600}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start}
+.frames{display:flex;gap:10px}
+.frames img{width:150px;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+@media (max-width:760px){ .showcase{grid-template-columns:1fr} .frames img{width:calc(50% - 5px)} }
+.card code{font-size:13.5px;background:var(--chip);padding:1px 5px;border-radius:5px}
 .badge{align-self:flex-start;display:inline-block;font-size:12px;font-weight:600;color:var(--accent-2);background:var(--chip);padding:2px 8px;border-radius:6px;margin-bottom:10px}
 
 /* experience */
@@ -126,7 +131,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   <div class="wrap">
     <h2>Sobre mí</h2>
     <p>Soy Técnico Superior en <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> por MEDAC. He trabajado en dos empresas (2025–2026) desarrollando y manteniendo sitios web, escribiendo consultas SQL y automatizando pruebas de regresión con Selenium.</p>
-    <p>Fuera del trabajo desarrollo una <strong>plataforma propia que automatiza la producción de vídeo con IA</strong>, de la investigación al montaje final. Me interesan especialmente el backend, la calidad del software y la seguridad: me gusta entender por qué falla algo y dejarlo resuelto.</p>
+    <p>Fuera del trabajo desarrollo <strong>automatizaciones con IA</strong>: un estudio de producción de vídeo con agentes, un motor que convierte ideas en vídeos animados y un sistema que crea y publica webs de muestra para negocios locales. Trabajo a diario con Claude Code y reviso y pruebo todo lo que genera. Me interesan especialmente el backend, la calidad del software y la seguridad: me gusta entender por qué falla algo y dejarlo resuelto.</p>
     <p>También me apasiona el hardware: monto y reparo ordenadores y portátiles, algo que me ayuda a entender el rendimiento de lo que programo.</p>
   </div>
 </section>
@@ -134,21 +139,59 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 <section id="proyectos">
   <div class="wrap">
     <h2>Proyectos</h2>
-    <p class="lead">Una selección de lo que he construido. Cada repositorio incluye un README con cómo ejecutarlo y qué aprendí.</p>
+    <p class="lead">Una selección de lo que he construido. Los repositorios públicos incluyen un README con cómo ejecutarlos y qué aprendí; los proyectos privados los enseño en una entrevista.</p>
     <div class="grid">
 
       <article class="card featured">
         <span class="badge">Proyecto personal · en desarrollo</span>
-        <h3>Plataforma de producción audiovisual asistida por IA</h3>
-        <p class="meta">2026 – actualidad</p>
-        <p>Plataforma propia que automatiza el flujo completo de creación de vídeo: investigación, guion, locución, montaje y subtítulos.</p>
+        <h3>Estudio de producción de vídeo con agentes de IA</h3>
+        <p class="meta">2026 – actualidad · automatización para canales de YouTube y TikTok</p>
+        <p>Aplicación local que lleva un vídeo de la idea al montaje final repartiendo el trabajo entre varios agentes de IA, con una persona aprobando cada fase.</p>
         <ul>
-          <li>Backend en Python con FastAPI e interfaz en React.</li>
-          <li>Integración de modelos de IA en la investigación y la generación de contenido.</li>
-          <li>Procesamiento con FFmpeg y aceleración por GPU; montaje con composiciones HTML renderizadas a vídeo.</li>
-          <li>Control de calidad con validación automática de escenas y gestión de recursos audiovisuales.</li>
+          <li>Backend en Python con FastAPI, interfaz en React y un orquestador que coordina colas, aprobaciones y costes.</li>
+          <li>Agentes de Claude con un modelo distinto por tarea (ideas, guion, storyboard, prompts y análisis visual); si una respuesta no pasa la validación, se le devuelven los errores para que la corrija.</li>
+          <li>Ocho fases con puertas de aprobación, control de presupuesto por vídeo y modo simulación que no llama a servicios de pago.</li>
+          <li>136 pruebas automáticas con pytest, copias de seguridad verificadas por hash y recuperación tras un cierre inesperado.</li>
         </ul>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">FFmpeg</span><span class="chip">GPU</span><span class="chip">IA generativa</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Agentes de IA</span><span class="chip">pytest</span><span class="chip">FFmpeg</span></div>
+        <div class="links"><span style="color:var(--muted);font-weight:500">Código privado · demo disponible en entrevista</span></div>
+      </article>
+
+      <article class="card featured">
+        <span class="badge">Proyecto personal · en desarrollo</span>
+        <h3>Motor de animación automática para vídeos verticales</h3>
+        <p class="meta">2026 – actualidad · más de 30 vídeos producidos</p>
+        <div class="showcase">
+          <div>
+            <p>Convierte una idea en un vídeo vertical de 1080×1920 listo para publicar: investigación con fuentes, guion, narración, animación, subtítulos y control de calidad.</p>
+            <ul>
+              <li>Motor en TypeScript con datos validados con Zod; las escenas se componen en HTML y se renderizan fotograma a fotograma.</li>
+              <li>Animación 2D con GSAP y escenas 3D con three.js (bloom, oclusión ambiental y gradación de color).</li>
+              <li>La voz marca el ritmo: cada animación se sincroniza con una palabra de la narración gracias a los tiempos de faster-whisper.</li>
+              <li>Revisión automática de texto cortado, contraste y tiempo de lectura; cada dato del guion lleva su fuente.</li>
+            </ul>
+            <div class="chips"><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">three.js</span><span class="chip">GSAP</span><span class="chip">FFmpeg</span><span class="chip">Whisper</span></div>
+            <div class="links"><span style="color:var(--muted);font-weight:500">Código privado · vídeos disponibles en entrevista</span></div>
+          </div>
+          <div class="frames">
+            <img src="img/motor-animacion-1.jpg" width="420" height="747" loading="lazy" alt="Fotograma de un vídeo generado: título «¿Y si cayeras en un agujero negro?» sobre un agujero negro animado en 3D">
+            <img src="img/motor-animacion-2.jpg" width="420" height="747" loading="lazy" alt="Fotograma del mismo vídeo: «Ni la luz sale» junto al horizonte de sucesos en primer plano">
+          </div>
+        </div>
+      </article>
+
+      <article class="card featured">
+        <span class="badge">Proyecto personal</span>
+        <h3>Webs de muestra automáticas para negocios locales</h3>
+        <p class="meta">2026 · 12 webs publicadas y verificadas</p>
+        <p>Sistema que, a partir de un enlace de Google Maps, investiga el negocio, diseña su web, la publica y deja preparado el mensaje para ofrecérsela.</p>
+        <ul>
+          <li>Línea de trabajo en Node.js con estados (investigado, generado, publicado, verificado…): cada paso solo se marca cuando se ha comprobado y, si algo falla, se retoma desde ahí.</li>
+          <li>Control de calidad con Playwright antes de publicar: errores de consola, imágenes, enlaces, versión móvil e interacción.</li>
+          <li>Publicación automática en un repositorio privado de GitHub y en Cloudflare Pages, con verificación de la web en vivo.</li>
+          <li>Imágenes con licencia y créditos, aviso de propuesta y <code>noindex</code> en cada web; las claves y los datos de clientes nunca se suben a los repositorios.</li>
+        </ul>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Claude Code</span><span class="chip">Playwright</span><span class="chip">GitHub CLI</span><span class="chip">Cloudflare Pages</span></div>
         <div class="links"><span style="color:var(--muted);font-weight:500">Código privado · demo disponible en entrevista</span></div>
       </article>
 
@@ -254,6 +297,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="skill"><h3>Backend</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">APIs REST</span><span class="chip">Sockets TCP/UDP</span><span class="chip">Hilos</span></div></div>
       <div class="skill"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">WordPress</span></div></div>
       <div class="skill"><h3>Bases de datos</h3><div class="chips"><span class="chip">SQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span></div></div>
+      <div class="skill"><h3>IA y automatización</h3><div class="chips"><span class="chip">Claude Code</span><span class="chip">Agentes de IA</span><span class="chip">APIs de LLM</span><span class="chip">Node.js</span><span class="chip">three.js</span></div></div>
       <div class="skill"><h3>Testing y QA</h3><div class="chips"><span class="chip">Selenium</span><span class="chip">Pruebas de regresión</span><span class="chip">Reporte de incidencias</span></div></div>
       <div class="skill"><h3>Seguridad</h3><div class="chips"><span class="chip">OWASP Top 10</span><span class="chip">CSRF</span><span class="chip">Hash de contraseñas</span><span class="chip">AES</span></div></div>
       <div class="skill"><h3>Herramientas</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">FFmpeg</span><span class="chip">Android Studio</span><span class="chip">Agile/Scrum</span></div></div>
