@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raúl Muro Simón · Desarrollador de Software Junior</title>
+<meta name="description" content="Portfolio de Raúl Muro Simón, desarrollador de software junior (DAM): Java, Python, FastAPI, React, SQL, MongoDB, testing y seguridad web.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3a5f'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'>RM</text></svg>">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --text:#16202c; --muted:#5b6675; --line:#e3e7ec;
+  --accent:#1f3a5f; --accent-2:#2f6fb5; --chip:#eef3f9; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f141b; --surface:#161d27; --text:#e6ebf1; --muted:#9aa6b5; --line:#263140;
+         --accent:#8fb6e8; --accent-2:#6aa3e6; --chip:#1d2836; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-weight:700;color:var(--text);letter-spacing:.2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:15px}
+nav ul a:hover{color:var(--text);text-decoration:none}
+@media (max-width:720px){ nav ul{display:none} }
+
+/* hero */
+.hero{padding:88px 0 64px}
+.hero .kicker{color:var(--accent-2);font-weight:600;font-size:15px;letter-spacing:.4px;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(36px,6vw,56px);line-height:1.08;margin:0 0 14px;letter-spacing:-.5px}
+.hero .role{font-size:clamp(19px,2.4vw,23px);color:var(--muted);margin:0 0 26px;max-width:720px}
+.hero .role strong{color:var(--text);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn:hover{text-decoration:none;border-color:var(--accent-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0f141b} }
+.btn svg{width:18px;height:18px}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.2px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:760px}
+.about p{max-width:780px;margin:0 0 14px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){ .grid{grid-template-columns:1fr} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card.featured{grid-column:1/-1}
+.card h3{margin:0 0 4px;font-size:19px;line-height:1.3}
+.card .meta{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.card p{margin:0 0 12px;font-size:15.5px}
+.card ul{margin:0 0 14px;padding-left:18px;font-size:15px;color:var(--text)}
+.card li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px;padding-top:4px}
+.chip{background:var(--chip);color:var(--text);font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.card .links{display:flex;gap:16px;font-size:15px;font-weight:600}
+.badge{align-self:flex-start;display:inline-block;font-size:12px;font-weight:600;color:var(--accent-2);background:var(--chip);padding:2px 8px;border-radius:6px;margin-bottom:10px}
+
+/* experience */
+.job{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.job:last-child{border-bottom:0}
+.job .when{color:var(--muted);font-size:15px;padding-top:2px}
+.job h3{margin:0 0 6px;font-size:18px}
+.job h3 span{color:var(--muted);font-weight:500}
+.job ul{margin:0;padding-left:18px;font-size:15.5px}
+@media (max-width:620px){ .job{grid-template-columns:1fr;gap:4px} }
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.skill h3{margin:0 0 10px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.skill .chips{margin:0;padding:0}
+
+/* contact */
+.contact{text-align:center}
+.contact .lead{margin-left:auto;margin-right:auto}
+.contact .btns{justify-content:center}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Raúl Muro Simón</a>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <p class="kicker">Desarrollador de Software Junior · Madrid</p>
+    <h1>Raúl Muro Simón</h1>
+    <p class="role">Desarrollo aplicaciones con <strong>Java, Python, FastAPI y React</strong>, trabajo con <strong>SQL y MongoDB</strong> y me tomo en serio la calidad: <strong>testing automatizado</strong> y <strong>seguridad web (OWASP)</strong>.</p>
+    <div class="btns">
+      <a class="btn primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="Raul_Muro_Simon_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Descargar CV</a>
+      <a class="btn" href="https://github.com/raulms18" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+        GitHub</a>
+      <a class="btn" href="http://www.linkedin.com/in/ra%C3%BAl-muro-sim%C3%B3n-25a958337" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+        LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre-mi" class="about">
+  <div class="wrap">
+    <h2>Sobre mí</h2>
+    <p>Soy Técnico Superior en <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> por MEDAC. He trabajado en dos empresas (2025–2026) desarrollando y manteniendo sitios web, escribiendo consultas SQL y automatizando pruebas de regresión con Selenium.</p>
+    <p>Fuera del trabajo desarrollo una <strong>plataforma propia que automatiza la producción de vídeo con IA</strong>, de la investigación al montaje final. Me interesan especialmente el backend, la calidad del software y la seguridad: me gusta entender por qué falla algo y dejarlo resuelto.</p>
+    <p>También me apasiona el hardware: monto y reparo ordenadores y portátiles, algo que me ayuda a entender el rendimiento de lo que programo.</p>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="lead">Una selección de lo que he construido. Cada repositorio incluye un README con cómo ejecutarlo y qué aprendí.</p>
+    <div class="grid">
+
+      <article class="card featured">
+        <span class="badge">Proyecto personal · en desarrollo</span>
+        <h3>Plataforma de producción audiovisual asistida por IA</h3>
+        <p class="meta">2026 – actualidad</p>
+        <p>Plataforma propia que automatiza el flujo completo de creación de vídeo: investigación, guion, locución, montaje y subtítulos.</p>
+        <ul>
+          <li>Backend en Python con FastAPI e interfaz en React.</li>
+          <li>Integración de modelos de IA en la investigación y la generación de contenido.</li>
+          <li>Procesamiento con FFmpeg y aceleración por GPU; montaje con composiciones HTML renderizadas a vídeo.</li>
+          <li>Control de calidad con validación automática de escenas y gestión de recursos audiovisuales.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">FFmpeg</span><span class="chip">GPU</span><span class="chip">IA generativa</span></div>
+        <div class="links"><span style="color:var(--muted);font-weight:500">Código privado · demo disponible en entrevista</span></div>
+      </article>
+
+      <article class="card">
+        <h3>Auditoría y corrección de seguridad web (OWASP)</h3>
+        <p class="meta">2026 · Ciberseguridad · equipo de 3</p>
+        <p>Auditoría de una app Flask de reserva de citas con fallos intencionados y versión corregida.</p>
+        <ul>
+          <li>SQL Injection, XSS almacenado, control de acceso roto, CSRF y enumeración de usuarios.</li>
+          <li>Consultas parametrizadas, hash de contraseñas, roles, token CSRF y cookies seguras.</li>
+          <li>Informe técnico con nivel de riesgo y medidas correctivas.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">OWASP</span></div>
+        <div class="links"><a href="https://github.com/raulms18/auditoria-seguridad-flask" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Análisis y respuesta ante incidentes</h3>
+        <p class="meta">2026 · Ciberseguridad</p>
+        <p>Dos informes de respuesta a incidentes a partir de logs y tráfico de red.</p>
+        <ul>
+          <li>Fuerza bruta por SSH, movimiento lateral y exfiltración de datos.</li>
+          <li>Phishing con malware: línea temporal e indicadores de compromiso.</li>
+          <li>Contención, erradicación, recuperación y prevención.</li>
+        </ul>
+        <div class="chips"><span class="chip">Logs SSH</span><span class="chip">Análisis de tráfico</span><span class="chip">IOCs</span></div>
+        <div class="links"><a href="https://github.com/raulms18/analisis-incidentes-seguridad" target="_blank" rel="noopener">Ver informes →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>4 en raya cliente-servidor</h3>
+        <p class="meta">2026 · Java · Servicios y procesos</p>
+        <p>Juego por consola sobre sockets TCP con un protocolo de mensajes propio.</p>
+        <ul>
+          <li>El servidor gestiona tablero, turnos, detección de victoria y marcador.</li>
+          <li>El cliente muestra el tablero y envía las jugadas.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Sockets TCP</span><span class="chip">Maven</span></div>
+        <div class="links"><a href="https://github.com/raulms18/conecta4-cliente-servidor-java" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Java: redes, cifrado AES y MongoDB</h3>
+        <p class="meta">2025–2026 · Java · Acceso a datos</p>
+        <p>Programas de comunicación en red y acceso a bases de datos NoSQL.</p>
+        <ul>
+          <li>Chat TCP con mensajes cifrados con AES.</li>
+          <li>Chat UDP con hilo de recepción y envío de imágenes.</li>
+          <li>CRUD y consultas con filtros, rangos y proyecciones en MongoDB.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java</span><span class="chip">TCP/UDP</span><span class="chip">Hilos</span><span class="chip">MongoDB</span></div>
+        <div class="links"><a href="https://github.com/raulms18/java-redes-mongodb" target="_blank" rel="noopener">Ver código →</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2>Experiencia</h2>
+    <p class="lead">Dos experiencias en empresa trabajando con webs reales, bases de datos y pruebas automatizadas.</p>
+    <div class="job">
+      <div class="when">2026</div>
+      <div>
+        <h3>Web &amp; SEO Intern <span>· Picasso Business Center</span></h3>
+        <ul>
+          <li>Mantenimiento y optimización del sitio web corporativo de una empresa de domiciliación empresarial.</li>
+          <li>Optimización SEO on-page y de contenidos orientada a la captación de clientes.</li>
+          <li>Revisión de formularios, arquitectura del sitio, rendimiento y experiencia de usuario.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">2025</div>
+      <div>
+        <h3>Desarrollador Web (WordPress, SQL y QA) <span>· Grupo Oro</span></h3>
+        <ul>
+          <li>Desarrollo y mantenimiento de sitios corporativos y landing pages con WordPress, HTML, CSS y JavaScript.</li>
+          <li>Diseño y optimización de consultas SQL sobre bases de datos relacionales.</li>
+          <li>Automatización de pruebas de regresión con Selenium, análisis de resultados y reporte de incidencias.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">2024–2026</div>
+      <div>
+        <h3>Técnico Superior en DAM <span>· MEDAC</span></h3>
+        <ul>
+          <li>Desarrollo de Aplicaciones Multiplataforma. Inglés B2.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <p class="lead">Lo que uso en el día a día y puedo explicar en una entrevista.</p>
+    <div class="skills">
+      <div class="skill"><h3>Lenguajes</h3><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+      <div class="skill"><h3>Backend</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">APIs REST</span><span class="chip">Sockets TCP/UDP</span><span class="chip">Hilos</span></div></div>
+      <div class="skill"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">WordPress</span></div></div>
+      <div class="skill"><h3>Bases de datos</h3><div class="chips"><span class="chip">SQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span></div></div>
+      <div class="skill"><h3>Testing y QA</h3><div class="chips"><span class="chip">Selenium</span><span class="chip">Pruebas de regresión</span><span class="chip">Reporte de incidencias</span></div></div>
+      <div class="skill"><h3>Seguridad</h3><div class="chips"><span class="chip">OWASP Top 10</span><span class="chip">CSRF</span><span class="chip">Hash de contraseñas</span><span class="chip">AES</span></div></div>
+      <div class="skill"><h3>Herramientas</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">FFmpeg</span><span class="chip">Android Studio</span><span class="chip">Agile/Scrum</span></div></div>
+      <div class="skill"><h3>Hardware</h3><div class="chips"><span class="chip">Montaje de PCs</span><span class="chip">Reparación de portátiles</span><span class="chip">Diagnóstico</span><span class="chip">Windows / Linux</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p class="lead">Busco mi siguiente oportunidad como desarrollador junior. Si crees que puedo encajar en tu equipo, escríbeme.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:raulmurosimon@gmail.com">raulmurosimon@gmail.com</a>
+      <a class="btn" href="http://www.linkedin.com/in/ra%C3%BAl-muro-sim%C3%B3n-25a958337" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/raulms18" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Raúl Muro Simón · Madrid</footer>
+
+</body>
+</html>
